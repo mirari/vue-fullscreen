@@ -1,5 +1,5 @@
 import e from "vue";
-//#region node_modules/.pnpm/screenfull@6.0.2/node_modules/screenfull/index.js
+// node_modules/.pnpm/screenfull@6.0.2/node_modules/screenfull/index.js
 var t = [
 	[
 		"requestFullscreen",
@@ -108,8 +108,7 @@ Object.defineProperties(i, {
 	}
 }), n || (i = { isEnabled: !1 });
 var a = i;
-//#endregion
-//#region packages/core/src/index.ts
+// packages/core/src/index.ts
 function o(e) {
 	let t;
 	if (t = e == null ? document.body : typeof e == "function" ? e() : typeof e == "object" && !(e instanceof Element) && !("$el" in e) && "value" in e ? e.value : e, typeof t == "string") {
@@ -322,8 +321,7 @@ function h(e, t) {
 	};
 	d.set(e, n), e.addEventListener("click", n);
 }
-//#endregion
-//#region packages/vue2/src/index.ts
+// packages/vue2/src/index.ts
 var g = /* @__PURE__ */ new WeakMap(), _ = e.extend({
 	name: "Fullscreen",
 	inheritAttrs: !1,
@@ -415,5 +413,4 @@ var g = /* @__PURE__ */ new WeakMap(), _ = e.extend({
 		get: () => l
 	}), e.component(t, _), e.directive(t, v);
 } };
-//#endregion
 export { _ as Fullscreen, l as api, l as fullscreen, y as component, x as default, b as directive, a as screenfull, v as vFullscreen };

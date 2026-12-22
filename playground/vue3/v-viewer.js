@@ -1,19 +1,19 @@
 import * as e from "vue";
 import { Teleport as t, defineComponent as n, h as r, onBeforeUnmount as i, onMounted as a, onUpdated as o, ref as s, shallowRef as c, unref as l, watch as u } from "vue";
-//#region \0rolldown/runtime.js
-var d = Object.create, f = Object.defineProperty, p = Object.getOwnPropertyDescriptor, m = Object.getOwnPropertyNames, h = Object.getPrototypeOf, g = Object.prototype.hasOwnProperty, _ = (e, t) => () => (t || (e((t = { exports: {} }).exports, t), e = null), t.exports), v = (e, t, n, r) => {
+// \0rolldown/runtime.js
+var d = Object.create, f = Object.defineProperty, p = Object.getOwnPropertyDescriptor, m = Object.getOwnPropertyNames, h = Object.getPrototypeOf, g = Object.prototype.hasOwnProperty, _ = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e = null), t.exports), v = (e, t, n, r) => {
 	if (t && typeof t == "object" || typeof t == "function") for (var i = m(t), a = 0, o = i.length, s; a < o; a++) s = i[a], !g.call(e, s) && s !== n && f(e, s, {
 		get: ((e) => t[e]).bind(null, s),
 		enumerable: !(r = p(t, s)) || r.enumerable
 	});
 	return e;
-}, y = /* @__PURE__ */ ((e, t, n) => (n = e == null ? {} : d(h(e)), v(t || !e || !e.__esModule || !g.call(e, "default") ? f(n, "default", {
+}, y = /* @__PURE__ */ ((e, t, n) => (n = e == null ? {} : d(h(e)), v(f(n, "default", {
 	value: e,
 	enumerable: !0
-}) : n, e)))((/* @__PURE__ */ _(((e, t) => {
+}), e)))((/* @__PURE__ */ _(((e, t, n) => {
 	(function(n, r) {
 		typeof e == "object" && t !== void 0 ? t.exports = r() : typeof define == "function" && define.amd ? define(r) : (n = typeof globalThis < "u" ? globalThis : n || self, n.Viewer = r());
-	})(e, (function() {
+	})(n, (function() {
 		function e(e, t) {
 			if (!(e instanceof t)) throw TypeError("Cannot call a class as a function");
 		}
@@ -1766,6 +1766,5 @@ function F(t = {}) {
 		destroy: l
 	};
 }
-//#endregion
 var se = y.default;
 export { ae as Viewer, se as ViewerJs, F as useViewer, oe as vViewer };

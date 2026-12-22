@@ -1,5 +1,5 @@
 import { computed as e, defineComponent as t, getCurrentInstance as n, h as r, mergeProps as i, onBeforeUnmount as a, onMounted as o, readonly as s, ref as c, unref as l, watch as u } from "vue";
-//#region node_modules/.pnpm/screenfull@6.0.2/node_modules/screenfull/index.js
+// node_modules/.pnpm/screenfull@6.0.2/node_modules/screenfull/index.js
 var d = [
 	[
 		"requestFullscreen",
@@ -108,8 +108,7 @@ Object.defineProperties(m, {
 	}
 }), f || (m = { isEnabled: !1 });
 var h = m;
-//#endregion
-//#region packages/core/src/index.ts
+// packages/core/src/index.ts
 function g(e) {
 	let t;
 	if (t = e == null ? document.body : typeof e == "function" ? e() : typeof e == "object" && !(e instanceof Element) && !("$el" in e) && "value" in e ? e.value : e, typeof t == "string") {
@@ -396,5 +395,4 @@ function j(t, r = {}) {
 		toggle: () => i.isFullscreen ? i.exit() : l()
 	};
 }
-//#endregion
 export { E as Fullscreen, O as component, k as directive, h as screenfull, j as useFullscreen, D as vFullscreen };

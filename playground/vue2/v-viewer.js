@@ -1,18 +1,18 @@
 import e from "vue";
-//#region \0rolldown/runtime.js
-var t = Object.create, n = Object.defineProperty, r = Object.getOwnPropertyDescriptor, i = Object.getOwnPropertyNames, a = Object.getPrototypeOf, o = Object.prototype.hasOwnProperty, s = (e, t) => () => (t || (e((t = { exports: {} }).exports, t), e = null), t.exports), c = (e, t, a, s) => {
+// \0rolldown/runtime.js
+var t = Object.create, n = Object.defineProperty, r = Object.getOwnPropertyDescriptor, i = Object.getOwnPropertyNames, a = Object.getPrototypeOf, o = Object.prototype.hasOwnProperty, s = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e = null), t.exports), c = (e, t, a, s) => {
 	if (t && typeof t == "object" || typeof t == "function") for (var c = i(t), l = 0, u = c.length, d; l < u; l++) d = c[l], !o.call(e, d) && d !== a && n(e, d, {
 		get: ((e) => t[e]).bind(null, d),
 		enumerable: !(s = r(t, d)) || s.enumerable
 	});
 	return e;
-}, l = /* @__PURE__ */ ((e, r, i) => (i = e == null ? {} : t(a(e)), c(r || !e || !e.__esModule || !o.call(e, "default") ? n(i, "default", {
+}, l = /* @__PURE__ */ ((e, r, i) => (i = e == null ? {} : t(a(e)), c(n(i, "default", {
 	value: e,
 	enumerable: !0
-}) : i, e)))((/* @__PURE__ */ s(((e, t) => {
+}), e)))((/* @__PURE__ */ s(((e, t, n) => {
 	(function(n, r) {
 		typeof e == "object" && t !== void 0 ? t.exports = r() : typeof define == "function" && define.amd ? define(r) : (n = typeof globalThis < "u" ? globalThis : n || self, n.Viewer = r());
-	})(e, (function() {
+	})(n, (function() {
 		function e(e, t) {
 			if (!(e instanceof t)) throw TypeError("Cannot call a class as a function");
 		}
