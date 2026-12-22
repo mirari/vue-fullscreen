@@ -1,4 +1,8 @@
 import { expect, test } from '@playwright/test'
+import { mockImages } from '../mock-images'
+
+test.beforeEach(({ page }) => mockImages(page))
+
 for (const port of [4172, 4173]) {
   for (const pageOnly of [true, false]) {
     test(`Vue ${port - 4170}: ${pageOnly ? 'page' : 'native'} fullscreen lifecycle`, async ({

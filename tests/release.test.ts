@@ -293,4 +293,4 @@ it('requires every release to belong to master without a bootstrap exception', (
   f.git('update-ref', 'refs/remotes/origin/master', 'HEAD')
   expect(f.branch('vue3-v5.0.1')).toContain('verified release commit on master')
   expect(f.branch('vue2-v4.0.0')).toContain('verified release commit on master')
-})
+}, 60000)

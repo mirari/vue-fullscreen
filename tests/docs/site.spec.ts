@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { mockImages } from '../mock-images'
 
 async function expectBodyViewer(popup: Locator, visible: boolean) {
   await expect(popup).toHaveClass(/viewer-in/)
@@ -279,15 +280,7 @@ async function expectSidebar(page: Page, english: boolean, vue2 = false) {
   ])
 }
 
-// Keep interaction tests independent of the external image service.
-test.beforeEach(async ({ page }) => {
-  await page.route('https://picsum.photos/**', (route) =>
-    route.fulfill({
-      contentType: 'image/svg+xml',
-      body: '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720"><rect width="1280" height="720" fill="#406b8a"/></svg>',
-    }),
-  )
-})
+test.beforeEach(({ page }) => mockImages(page))
 
 for (const english of [false, true]) {
   for (const vue2 of [false, true]) {
@@ -446,7 +439,9 @@ for (const english of [false, true]) {
       await expect(target).toHaveClass(/demo-fullscreen/)
       await expectSurfaceTheme(target)
       await target.locator('#exit').click()
+      await expect(target).not.toHaveClass(/demo-fullscreen/)
       await page.getByRole('switch').click()
+      await expect(page.locator('html')).not.toHaveClass(/\bdark\b/)
       await expect(frame.locator('html')).not.toHaveClass('dark')
       await expect(editor).toContainText('theme draft')
     })
@@ -521,12 +516,13 @@ for (const english of [false, true]) {
       page.locator('.VPLocalSearchBox .result').first(),
     ).toBeVisible()
     await page.keyboard.press('Escape')
+    await expect(page.locator('#localsearch-input')).toBeHidden()
     await page.setViewportSize({ width: 390, height: 844 })
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    ).toBe(true)
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+      )
+      .toBeLessThanOrEqual(0)
     await page.getByRole('button', { name: 'mobile navigation' }).click()
     await expect(
       page.getByRole('link', { name: text.usage, exact: true }).last(),
