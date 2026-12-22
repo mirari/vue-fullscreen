@@ -44,7 +44,7 @@
     "jsdom": "30.1.2",
     "prettier": "3.9.9",
     "screenfull": "6.0.2",
-    "semver": "7.7.4",
+    "semver": "7.8.6",
     "typescript": "7.0.2",
     "v-viewer": "5.0.0",
     "viewerjs": "1.11.7",
