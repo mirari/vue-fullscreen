@@ -51,6 +51,8 @@ The consumer suite runs in Chromium. Local script URLs keep the tests independen
 
 ## Consumer dependency security
 
+Dependabot checks both the workspace and the consumer fixture for security updates only. After CI, the Dependabot workflow checks a single signed bot commit against GitHub's public npm advisories. Only same-minor security patches limited to one manifest and its lockfile, with successful checks on the exact PR head, are eligible for squash merge. Vue, compatibility aliases, grouped updates and unrecognized changes require manual review. The workflow uses the default branch's code and the built-in token, never PR code or a personal token.
+
 `tests/consumers/fixture` is a private test application with its own npm lockfile and registry setting. Its `.npmrc` uses the official registry so newly patched dependencies do not depend on mirror synchronization. Its Nuxt, Vite and Vue installations exercise packed releases; they are not dependencies of the published `vue-fullscreen` tarballs. Direct dependency updates must update both the manifest and lockfile; compatible transitive updates can change only the lockfile. Run `pnpm run test:consumers` from the repository root after either change.
 
 Run audits against the official registry, since some registry mirrors do not implement the audit endpoint:
@@ -62,6 +64,8 @@ npm audit --registry=https://registry.npmjs.org
 ```
 
 The fixture uses Nuxt 4.6.4 and patched transitive dependencies, including node-forge 1.4.4 or later. Its scoped `archiver > readdir-glob` override selects 4.0.0 to use patched minimatch 11. The upstream 3-to-4 change only updates minimatch and raises the Node requirement to 20, below this repository's Node 22/24 baseline. Keep the override until archiver accepts a patched readdir-glob directly; validate archive creation as well as the consumer suite when changing it.
+
+Only the fixture's Nuxt file tracer (`@vercel/nft > @mapbox/node-pre-gyp@2.0.3`) overrides `tar` to 8.1.12. The upstream `^7.4.0` range excludes the fixes in tar 8. The tracer resolves native binary paths; it does not install or package them. Do not apply this override globally: tar 8 no longer supports the streaming extraction API used by the old installer. Recheck the override and the Nuxt SSR consumer tests when updating the tracer or its dependencies.
 
 The remaining upstream advisory is listed below. It is recorded for review, rather than treated as fixed or automatically dismissed.
 
@@ -161,6 +165,6 @@ The image-preview libraries are development dependencies for the examples. Keep 
 - `pnpm run docs:preview`: serve the production build.
 - `pnpm run test:docs`: build and test the production site with Chromium, including custom-domain root-path navigation and fullscreen examples.
 
-VitePress is pinned to stable 1.6.4. A scoped `vitepress>vite` override uses Vite 6.4.5 to include the [Windows dev-server security fixes](https://github.com/advisories/GHSA-587h-7wmj-h5pm) missing from its Vite 5 dependency and the subsequent [file-deny query bypass fix](https://github.com/advisories/GHSA-8g5g-mxqh-grgj). Keep this override until VitePress supports a patched version directly, and verify documentation development, builds and browser tests when changing it. The library still builds with Vite 8. The root Vue 3 dependency supplies the docs runtime, while the Vue 2 workspace keeps its own runtime. Demo imports resolve to the local Vue 3 adapter.
+VitePress is pinned to stable 1.6.4. A scoped `vitepress>vite` override uses Vite 6.4.6 for the [development server security fix](https://github.com/advisories/GHSA-p4f5-76q4-ffq7) missing from its Vite 5 dependency. Keep this override until VitePress supports a patched version directly, and verify documentation development, builds and browser tests when changing it. The library still builds with Vite 8. The root Vue 3 dependency supplies the docs runtime, while the Vue 2 workspace keeps its own runtime. Demo imports resolve to the local Vue 3 adapter.
 
 The default base is `/`, matching `vue-fullscreen.mirari.cc`. For a separate project-subpath deployment use `DOCS_BASE=/vue-fullscreen/ pnpm run docs:build`. Keep the base consistent when serving previews. Browser tests exercise the production root path.
