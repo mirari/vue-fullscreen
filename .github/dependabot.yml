@@ -11,6 +11,10 @@ updates:
         update-types: ['version-update:semver-major']
   - package-ecosystem: npm
     directory: /tests/consumers/fixture
+    # This standalone npm project is not part of the parent pnpm workspace.
+    exclude-paths:
+      - '**/pnpm-lock.yaml'
+      - '**/pnpm-workspace.yaml'
     schedule:
       interval: weekly
     open-pull-requests-limit: 0
